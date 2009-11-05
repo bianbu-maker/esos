@@ -16,7 +16,6 @@ struct rtgui_image_png
 	png_infop info_ptr;
 
 	rt_uint8_t *pixels;
-	rt_uint8_t *line_pixels;
 };
 
 static rt_bool_t rtgui_image_png_check(struct rtgui_filerw* file);
@@ -182,16 +181,26 @@ static rt_bool_t rtgui_image_png_load(struct rtgui_image* image, struct rtgui_fi
 	{
 		/* load all pixels */
 		png->pixels = rtgui_malloc(image->w * image->h * sizeof(rtgui_color_t));
-		png->line_pixels = RT_NULL;
+		if (png->pixels == RT_NULL)
+		{
+            png_read_end(png->png_ptr, RT_NULL);
+
+            /* destroy png struct */
+            png_destroy_info_struct(png->png_ptr, &png->info_ptr);
+            png_destroy_read_struct(&png->png_ptr, RT_NULL, RT_NULL);
+
+            /* release data */
+            rtgui_free(png);
+            return RT_FALSE;
+		}
 
 		rtgui_image_png_process(png->png_ptr, png->info_ptr, png);
 	}
 	else
 	{
-		png->line_pixels = rtgui_malloc(image->w * sizeof(rtgui_color_t));
 		png->pixels = RT_NULL;
 	}
-	
+
 	return RT_TRUE;
 }
 
@@ -203,14 +212,13 @@ static void rtgui_image_png_unload(struct rtgui_image* image)
 	{
 		png = (struct rtgui_image_png*) image->data;
 
-		png_read_end(png->png_ptr, NULL);
+		png_read_end(png->png_ptr, RT_NULL);
 
 		/* destroy png struct */
 		png_destroy_info_struct(png->png_ptr, &png->info_ptr);
-		png_destroy_read_struct(&png->png_ptr, NULL, NULL);
+		png_destroy_read_struct(&png->png_ptr, RT_NULL, RT_NULL);
 
 		if (png->pixels != RT_NULL) rtgui_free(png->pixels);
-		if (png->line_pixels != RT_NULL) rtgui_free(png->line_pixels);
 
 		/* release data */
 		rtgui_free(png);
@@ -219,7 +227,7 @@ static void rtgui_image_png_unload(struct rtgui_image* image)
 
 static void rtgui_image_png_blit(struct rtgui_image* image, struct rtgui_dc* dc, struct rtgui_rect* rect)
 {
-	rt_uint16_t x, y;
+	rt_uint16_t x, y, w, h;
 	rtgui_color_t* ptr;
 	rtgui_color_t foreground;
 	struct rtgui_image_png* png;
@@ -228,27 +236,83 @@ static void rtgui_image_png_blit(struct rtgui_image* image, struct rtgui_dc* dc,
 	RT_ASSERT(image->data != RT_NULL);
 
 	png = (struct rtgui_image_png*) image->data;
-	ptr = png->pixels;
+
+    if (image->w < rtgui_rect_width(*rect)) w = image->w;
+    else w = rtgui_rect_width(*rect);
+    if (image->h < rtgui_rect_height(*rect)) h = image->h;
+    else h = rtgui_rect_height(*rect);
 
 	/* save foreground color */
 	foreground = rtgui_dc_get_color(dc);
 
-	/* draw each point within dc */
-	for (y = 0; y < image->h; y ++)
-	{
-		for (x = 0; x < image->w; x++)
-		{
-			/* not alpha */
-			if ((*ptr >> 24) != 255)
-			{
-				rtgui_dc_set_color(dc, *ptr);
-				rtgui_dc_draw_point(dc, x + rect->x1, y + rect->y1);
-			}
+    if (png->pixels != RT_NULL)
+    {
+        ptr = (rtgui_color_t*)png->pixels;
+        /* draw each point within dc */
+        for (y = 0; y < h; y ++)
+        {
+            for (x = 0; x < w; x++)
+            {
+                /* not alpha */
+                if ((*ptr >> 24) != 255)
+                {
+                    rtgui_dc_set_color(dc, *ptr);
+                    rtgui_dc_draw_point(dc, x + rect->x1, y + rect->y1);
+                }
 
-			/* move to next color buffer */
-			ptr ++;
-		}
-	}
+                /* move to next color buffer */
+                ptr ++;
+            }
+        }
+    }
+    else
+    {
+        png_bytep row;
+        png_bytep data;
+
+        row = (png_bytep) rtgui_malloc (png_get_rowbytes(png->png_ptr, png->info_ptr));
+        if (row == RT_NULL) return ;
+
+        switch (png->info_ptr->color_type)
+        {
+        case PNG_COLOR_TYPE_RGBA:
+            for (y = 0; y < h; y++)
+            {
+                png_read_row(png->png_ptr, row, png_bytep_NULL);
+                for (x = 0; x < w; x++)
+                {
+                    data = &(row[x * 4]);
+                    if (data[3] != 0)
+                    {
+                        rtgui_dc_set_color(dc, RTGUI_ARGB((255 - data[3]), data[0], data[1], data[2]));
+                        rtgui_dc_draw_point(dc, x + rect->x1, y + rect->y1);
+                    }
+                }
+            }
+
+            break;
+
+        case PNG_COLOR_TYPE_PALETTE:
+            for (y = 0; y < h; y++)
+            {
+                png_read_row(png->png_ptr, row, png_bytep_NULL);
+                for (x = 0; x < w; x++)
+                {
+                    data = &(row[x]);
+
+                    rtgui_dc_set_color(dc, RTGUI_ARGB(0, png->info_ptr->palette[data[0]].red,
+                        png->info_ptr->palette[data[0]].green,
+                        png->info_ptr->palette[data[0]].blue));
+                    rtgui_dc_draw_point(dc, x + rect->x1, y + rect->y1);
+                }
+            }
+
+        default:
+            break;
+        };
+
+        rtgui_free(row);
+    }
 
 	/* restore foreground */
 	rtgui_dc_set_color(dc, foreground);
@@ -256,6 +320,6 @@ static void rtgui_image_png_blit(struct rtgui_image* image, struct rtgui_dc* dc,
 
 void rtgui_image_png_init()
 {
-	/* register jpeg on image system */
+	/* register png on image system */
 	rtgui_image_register_engine(&rtgui_image_png_engine);
 }
