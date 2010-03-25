@@ -28,7 +28,7 @@ static void timeout1(void* parameter)
 void timer_stop_self_init()
 {
 	/* 创建定时器1 */
-	timer1 = rt_timer_stop_self("timer1",  /* 定时器名字是 timer1 */
+	timer1 = rt_timer_create("timer1",  /* 定时器名字是 timer1 */
 		timeout1, /* 超时时回调的处理函数 */
 		RT_NULL, /* 超时函数的入口参数 */
 		10, /* 定时长度，以OS Tick为单位，即10个OS Tick */
