@@ -36,16 +36,6 @@ static void rtgui_dc_hw_get_rect(struct rtgui_dc* dc, rtgui_rect_t* rect);
 #define dc_set_foreground(c) 	dc->gc.foreground = c
 #define dc_set_background(c) 	dc->gc.background = c
 
-struct rtgui_dc* rtgui_dc_begin_drawing(rtgui_widget_t* owner)
-{
-	return rtgui_dc_hw_create(owner);
-}
-
-void rtgui_dc_end_drawing(struct rtgui_dc* dc)
-{
-	rtgui_dc_hw_fini(dc);
-}
-
 const struct rtgui_dc_engine dc_hw_engine = 
 {
 	rtgui_dc_hw_draw_point,
@@ -63,17 +53,6 @@ const struct rtgui_dc_engine dc_hw_engine =
 
 	rtgui_dc_hw_fini,
 };
-
-void rtgui_dc_hw_init(rtgui_widget_t* owner)
-{
-	struct rtgui_dc* dc;
-
-	RT_ASSERT(owner != RT_NULL);
-
-	dc = RTGUI_WIDGET_DC(owner);
-	dc->type = RTGUI_DC_HW;
-	dc->engine = &dc_hw_engine;
-}
 
 extern struct rt_mutex cursor_mutex;
 extern void rtgui_mouse_show_cursor(void);
@@ -232,7 +211,6 @@ static void rtgui_dc_hw_draw_point(struct rtgui_dc* self, int x, int y)
 	/* get owner */
 	owner = RTGUI_CONTAINER_OF(self, struct rtgui_widget, dc_type);
 	if (!RTGUI_WIDGET_IS_DC_VISIBLE(owner)) return;
-
 
 	x = x + owner->extent.x1;
 	y = y + owner->extent.y1;
