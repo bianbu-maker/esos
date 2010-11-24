@@ -10,7 +10,7 @@ RTMLINKER = RTT_ROOT + '/tools/rtmlinker.exe '
 group = {}
 group['CCFLAGS'] = ''
 group['CPPPATH'] = [RTT_ROOT + '/include',
-		RTT_ROOT + '/components/module',
+		RTT_ROOT + '/examples/module',
 		RTT_ROOT + '/components/rtgui/include',
 		RTT_ROOT + '/components/rgtui/common', 
 		RTT_ROOT + '/components/rtgui/server', 
