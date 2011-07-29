@@ -30,8 +30,8 @@
 //#define ETH_HALF_DUPLEX
 
 #define ETH_PERIOD_WAIT_INIT 	(RT_TICK_PER_SECOND/100)
+#define ETH_PERIOD_WAIT_TX 		(RT_TICK_PER_SECOND/100)
 #define ETH_SPI_RX_SKIP 		(1)
-
 
 #define ETH_RESET_PORT 			(gpioPortB)
 #define ETH_RESET_PIN 			(9)
