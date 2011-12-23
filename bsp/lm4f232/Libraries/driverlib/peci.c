@@ -19,7 +19,7 @@
 // CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR CONSEQUENTIAL
 // DAMAGES, FOR ANY REASON WHATSOEVER.
 // 
-// This is part of revision 8049 of the Stellaris Peripheral Driver Library.
+// This is part of revision 8264 of the Stellaris Peripheral Driver Library.
 //
 //*****************************************************************************
 
@@ -99,7 +99,7 @@ PECIDomainValid(unsigned long ulDomain)
 //! host/domain combination can be configured/enabled with a call to
 //! PECIDomainEnable().
 //!
-//! The peripheral clock is the same as the processor clock.  This is the value
+//! The peripheral clock is the same as the processor clock.  This value is
 //! returned by SysCtlClockGet(), or it can be explicitly hard coded if it is
 //! constant and known (to save the code/execution overhead of a call to
 //! SysCtlClockGet()).
@@ -185,7 +185,7 @@ PECIConfigSet(unsigned long ulBase, unsigned long ulPECIClk,
 //! rates being used; they may not be the same as the requested rates, due to
 //! rounding in the calculations.
 //!
-//! The peripheral clock is the same as the processor clock.  This is the value
+//! The peripheral clock is the same as the processor clock.  This value is
 //! returned by SysCtlClockGet(), or it can be explicitly hard coded if it is
 //! constant and known (to save the code/execution overhead of a call to
 //! SysCtlClockGet()).
@@ -295,8 +295,8 @@ PECIBypassDisable(unsigned long ulBase)
 //!
 //! This function configures the specified PECI domain for temperature
 //! monitoring  operations.  The values for \e ulHigh and \e ulLow can be
-//! specified as a value relative to the maximum temperature allowed, or it
-//! can be specified as an absolute temperature (if an offset was programmed
+//! specified as values relative to the maximum temperature allowed, or they
+//! can be specified as absolute temperatures if an offset was programmed
 //! in the PECIConfigSet() function.
 //!
 //! The \e ulDomain parameter can be one of the following values:
@@ -339,8 +339,8 @@ PECIDomainConfigSet(unsigned long ulBase, unsigned long ulDomain,
 //!
 //! This function configures the specified PECI domain for temperature
 //! monitoring  operations.  The values for \e ulHigh and \e ulLow can be
-//! specified as a value relative to the maximum temperature allowed, or it
-//! can be specified as an absolute temperature (if an offset was programmed
+//! specified as values relative to the maximum temperature allowed, or they
+//! can be specified as absolute temperatures if an offset was programmed
 //! in the PECIConfigSet() function.
 //!
 //! The \e ulDomain parameter can be one of the following values:
@@ -574,11 +574,11 @@ PECIDomainMaxReadClear(unsigned long ulBase, unsigned long ulDomain)
 //! \param pfnHandler is a pointer to the function to be called when the
 //! PECI interrupt occurs.
 //!
-//! This sets the handler to be called when an PECI interrupt occurs.  This
-//! will enable the global interrupt in the interrupt controller; specific
-//! PECI interrupts must be enabled via PECIIntEnable().  If necessary, it is
-//! the interrupt handler's responsibility to clear the interrupt source via
-//! PECIIntClear().
+//! This function registers the handler to be called when an PECI interrupt   
+//! occurs. This function enables the global interrupt in the interrupt  
+//! controller; specific PECI interrupts must be enabled via PECIIntEnable().   
+//! If necessary, it is the interrupt handler's responsibility to clear the 
+//! interrupt source via PECIIntClear().
 //!
 //! \sa IntRegister() for important information about registering interrupt
 //! handlers.
@@ -612,9 +612,9 @@ PECIIntRegister(unsigned long ulBase, void (*pfnHandler)(void))
 //!
 //! \param ulBase specifies the PECI module base address.
 //!
-//! This function will clear the handler to be called when a PECI interrupt
-//! occurs.  This will also mask off the interrupt in the interrupt controller
-//! so that the interrupt handler no longer is called.
+//! This function unregisters the handler to be called when a PECI interrupt
+//! occurs.  This function also masks off the interrupt in the interrupt 
+//! controller so that the interrupt handler no longer is called.
 //!
 //! \sa IntRegister() for important information about registering interrupt
 //! handlers.
@@ -649,9 +649,9 @@ PECIIntUnregister(unsigned long ulBase)
 //! \param ulIntFlags is a bit mask of the interrupt sources to be enabled.
 //! \param ulIntMode is the mode for the PECI domain interrupts.
 //!
-//! Enables the indicated PECI interrupt sources.  Only the sources that are
-//! enabled can be reflected to the processor interrupt; disabled sources have
-//! no effect on the processor.
+//! This function enables the indicated PECI interrupt sources.  Only the 
+//! sources that are enabled can be reflected to the processor interrupt; 
+//! disabled sources have no effect on the processor.
 //!
 //! The \e ulIntFlags parameter can be any of the following values:
 //! \b PECI_READ, \b PECI_ERR, \b PECI_AC, \b PECI_M0D0, \b PECI_M0D1,
@@ -692,8 +692,8 @@ PECIIntEnable(unsigned long ulBase, unsigned long ulIntFlags,
 
     //
     // Set/Enable the bit/bit-fields based on the value in the flags and mode
-    // parameter.  The flags parameter will alter the bits in the lower half
-    // of the mask, while the mode will alter the bit fields in the upper
+    // parameter.  The flags parameter alters the bits in the lower half
+    // of the mask, while the mode alters the bit fields in the upper
     // half of the mask.
     //
     ulTemp |= (0x0000FFFF & ulIntFlags);
@@ -708,9 +708,9 @@ PECIIntEnable(unsigned long ulBase, unsigned long ulIntFlags,
 //! \param ulBase specifies the PECI module base address.
 //! \param ulIntFlags is a bit mask of the interrupt sources to be disabled.
 //!
-//! Disables the indicated PECI interrupt sources.  Only the sources that are
-//! enabled can be reflected to the processor interrupt; disabled sources have
-//! no effect on the processor.
+//! This function disables the indicated PECI interrupt sources.  Only the 
+//! sources that are enabled can be reflected to the processor interrupt; 
+//! disabled sources have no effect on the processor.
 //!
 //! The \e ulIntFlags parameter can be any of the following values:
 //! \b PECI_READ, \b PECI_ERR, \b PECI_AC, \b PECI_M0D0, \b PECI_M0D1,
@@ -785,12 +785,12 @@ PECIIntStatus(unsigned long ulBase, tBoolean bMasked)
 //! \param ulBase specifies the PECI module base address.
 //! \param ulIntFlags is a bit mask of the interrupt sources to be cleared.
 //!
-//! The specified PECI interrupt sources are cleared so that they no longer
-//! assert.  This function must be called in the interrupt handler to keep the
-//! interrupts from being recognized again immediately upon exit.  The
-//! \e ulIntFlags parameter can consist of any combination of the \b PECI_READ,
-//! \b PECI_ERR, \b PECI_AC, \b PECI_M0D0, \b PECI_M0D1, \b PECI_M1D0, or
-//! \b PECI_M1D1 values.
+//! This function clears the specified PECI interrupt sources so that they no 
+//! longer assert.  This function must be called in the interrupt handler to
+//! keep the interrupts from being recognized again immediately upon exit.  
+//! The \e ulIntFlags parameter can consist of any combination of the 
+//! \b PECI_READ, \b PECI_ERR, \b PECI_AC, \b PECI_M0D0, \b PECI_M0D1, 
+//! \b PECI_M1D0, or \b PECI_M1D1 values.
 //!
 //! \note Because there is a write buffer in the Cortex-M processor, it may
 //! take several clock cycles before the interrupt source is actually cleared.

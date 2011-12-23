@@ -18,7 +18,7 @@
 // CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR CONSEQUENTIAL
 // DAMAGES, FOR ANY REASON WHATSOEVER.
 // 
-// This is part of revision 8049 of the Stellaris Peripheral Driver Library.
+// This is part of revision 8264 of the Stellaris Peripheral Driver Library.
 //
 //*****************************************************************************
 
@@ -42,10 +42,10 @@
 //! exception interrupt occurs.
 //!
 //! This function places the address of the system exception interrupt handler
-//! into the interrupt vector table in SRAM.  It also enables the global
-//! interrupt in the interrupt controller; specific system exception interrupts
-//! must be enabled via SysExcIntEnable().  It is the interrupt handler's
-//! responsibility to clear the interrupt source.
+//! into the interrupt vector table in SRAM.  This function also enables the 
+//! global interrupt in the interrupt controller; specific system exception 
+//! interrupts must be enabled via SysExcIntEnable().  It is the interrupt 
+//! handler's responsibility to clear the interrupt source.
 //!
 //! \sa IntRegister() for important information about registering interrupt
 //! handlers.
@@ -72,8 +72,9 @@ SysExcIntRegister(void (*pfnHandler)(void))
 //! Unregisters the system exception interrupt handler.
 //!
 //! This function removes the system exception interrupt handler from the
-//! vector table in SRAM.  It also masks off the system exception interrupt in
-//! the interrupt controller so that the interrupt handler is no longer called.
+//! vector table in SRAM.  This function also masks off the system exception 
+//! interrupt in the interrupt controller so that the interrupt handler is no 
+//! longer called.
 //!
 //! \sa IntRegister() for important information about registering interrupt
 //! handlers.
@@ -197,9 +198,10 @@ SysExcIntStatus(tBoolean bMasked)
 //!
 //! \param ulIntFlags is a bit mask of the interrupt sources to be cleared.
 //!
-//! The specified system exception interrupt sources are cleared, so that they
-//! no longer assert.  This function must be called in the interrupt handler to
-//! keep the interrupt from being recognized again immediately upon exit.
+//! This function clears the specified system exception interrupt sources, so 
+//! that they no longer assert.  This function must be called in the interrupt
+//! handler to keep the interrupt from being recognized again immediately upon 
+//! exit.
 //!
 //! The \e ulIntFlags parameter is the logical OR of any of the following:
 //!

@@ -18,7 +18,7 @@
 // CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR CONSEQUENTIAL
 // DAMAGES, FOR ANY REASON WHATSOEVER.
 // 
-// This is part of revision 8049 of the Stellaris Peripheral Driver Library.
+// This is part of revision 8264 of the Stellaris Peripheral Driver Library.
 //
 //*****************************************************************************
 
@@ -386,9 +386,10 @@ FanChannelRPMGet(unsigned long ulBase, unsigned long ulChannel)
 //! \param ulBase is the base address of the FAN module.
 //! \param ulFlags is the logical OR of all the interrupts to be enabled.
 //!
-//! This enables one or more interrupts from the FAN module.  The \e ulFlags
-//! parameter is the logical OR of all the possible interrupts that can be
-//! enabled.  For each channel, the following interrupt flags are available:
+//! This function enables one or more interrupts from the FAN module.  The 
+//! \e ulFlags parameter is the logical OR of all the possible interrupts that 
+//! can be enabled.  For each channel, the following interrupt flags are 
+//! available:
 //!
 //! - \b FAN_CHn_INT_STALL means that a stall was detected (in either mode).
 //! - \b FAN_CHn_INT_AUTO_SPEED_ERROR means that in automatic mode, the cooling
@@ -403,7 +404,7 @@ FanChannelRPMGet(unsigned long ulBase, unsigned long ulChannel)
 //! configured for manual mode.  The following alternate set of flag names is
 //! available for convenience to use in manual mode:
 //!
-//! - \b FAN_CHn_INT_MANUAL_SPEED_UPDATE means that in manual mode the speed
+//! - \b FAN_CHn_INT_MANUAL_SPEED_UPDATE means that in manual mode, the speed
 //! was calculated.
 //! - \b FAN_CHn_INT_MANUAL_SPEED_CHANGE means that in manual mode, the speed
 //! changed.
@@ -504,9 +505,9 @@ FanIntStatus(unsigned long ulBase, tBoolean bMasked)
 //! \param ulBase is the base address of the FAN module.
 //! \param ulFlags is the logical OR of all the interrupts to be cleared.
 //!
-//! This clears one or more interrupts from the FAN module.  The \e ulFlags
-//! parameter is the logical OR of all the possible interrupts that can be
-//! cleared.  For a list of possible interrupt flags, refer to the
+//! This function clears one or more interrupts from the FAN module.  The 
+//! \e ulFlags parameter is the logical OR of all the possible interrupts that 
+//! can be cleared.  For a list of possible interrupt flags, refer to the
 //! documentation for the function FanIntEnable().
 //!
 //! \return None.

@@ -19,7 +19,7 @@
 // CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL, OR CONSEQUENTIAL
 // DAMAGES, FOR ANY REASON WHATSOEVER.
 // 
-// This is part of revision 8049 of the Stellaris Peripheral Driver Library.
+// This is part of revision 8264 of the Stellaris Peripheral Driver Library.
 //
 //*****************************************************************************
 
@@ -122,10 +122,10 @@ FPUStackingEnable(void)
 //! interrupt handler, the floating-point context is only restored if it was
 //! saved (as the result of executing a floating-point instruction).
 //!
-//! This provides a compromise between fast interrupt response (because the
-//! floating-point state is not saved on interrupt entry) and the ability to
-//! use floating-point in interrupt handlers (because the floating-point state
-//! is saved if floating-point instructions are used).
+//! This method provides a compromise between fast interrupt response (because 
+//! the floating-point state is not saved on interrupt entry) and the ability 
+//! to use floating-point in interrupt handlers (because the floating-point 
+//! state is saved if floating-point instructions are used).
 //!
 //! \return None.
 //
@@ -166,7 +166,7 @@ FPUStackingDisable(void)
 //
 //! Selects the format of half-precision floating-point values.
 //!
-//! \param ulMode is the format for half-precision floating-point values; which
+//! \param ulMode is the format for half-precision floating-point value, which
 //! is either \b FPU_HALF_IEEE or \b FPU_HALF_ALTERNATE.
 //!
 //! This function selects between the IEEE half-precision floating-point
