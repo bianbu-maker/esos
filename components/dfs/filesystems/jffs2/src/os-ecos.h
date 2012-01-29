@@ -15,8 +15,6 @@
 #define __JFFS2_OS_ECOS_H__
 
 #include <rtthread.h>
-#define malloc rt_malloc	 
-#define free rt_free
 #define printf rt_kprintf
 
 //#include <pkgconf/fs_jffs2.h>
