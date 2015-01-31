@@ -30,6 +30,7 @@
  */
 
 #if _DLIB_THREAD_SUPPORT
+typedef void* _Rmtx;
 void _Mtxinit(_Rmtx *m)
 {
     rt_mutex_t mutex;
