@@ -29,6 +29,8 @@
 extern "C" {
 #endif
 
+#include <lwip/sockets.h>
+
 struct dfs_filesystem* dfs_lwip_get_fs(void);
 int dfs_lwip_getsocket(int fd);
 
