@@ -23,7 +23,7 @@
 #include <rtthread.h>
 #include "at32_msp.h"
 
-#ifdef BSP_USING_SERIAL
+#ifdef BSP_USING_UART
 void at32_msp_usart_init(void *Instance)
 {
     GPIO_InitType GPIO_InitStruct;
