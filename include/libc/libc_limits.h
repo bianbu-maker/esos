@@ -12,8 +12,8 @@
  * 2020-09-05     Meco Manthe  first version
  */
 
-#ifndef __LIBC_LIMITS_H__
-#define __LIBC_LIMITS_H__
+#ifndef LIBC_LIMITS_H__
+#define LIBC_LIMITS_H__
 
 #include <limits.h>
 
