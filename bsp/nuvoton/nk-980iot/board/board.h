@@ -13,7 +13,7 @@
 #ifndef __BOARD_H__
 #define __BOARD_H__
 
-#include <NuMicro.h>
+#include "NuMicro.h"
 #include "drv_sys.h"
 
 #if defined(__CC_ARM)
