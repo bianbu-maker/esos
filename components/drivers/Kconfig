@@ -111,13 +111,22 @@ if RT_USING_I2C
     endif
 endif
 
+config RT_USING_RADIX_TREE
+    bool "Using radix tree"
+    default n
+
 config RT_USING_PHY
     bool "Using ethernet phy device drivers"
     default n
 
 config RT_USING_PIN
+    bool "Using generic Pinctrl device drivers"
+    select RT_USING_RADIX_TREE
+    default n
+
+config RT_USING_GPIO
     bool "Using generic GPIO device drivers"
-    default y
+    default n
 
 config RT_USING_ADC
     bool "Using ADC device drivers"
@@ -129,6 +138,20 @@ config RT_USING_DAC
     
 config RT_USING_PWM
     bool "Using PWM device drivers"
+    default n
+
+config RT_USING_CLK
+    bool "Using CLK device drivers"
+    default n
+
+config RT_USING_MAILBOX
+    bool "Using Mailbox device drivers"
+    default n
+
+config RT_USING_DMA
+    bool "Using Direct Memory Access (DMA)"
+    select RT_USING_ADT
+    select RT_USING_ADT_BITMAP
     default n
 
 config RT_USING_MTD_NOR

@@ -29,6 +29,8 @@ source "$RTT_DIR/components/drivers/Kconfig"
 
 source "$RTT_DIR/components/libc/Kconfig"
 
+source "$RTT_DIR/components/librpmi/Kconfig"
+
 source "$RTT_DIR/components/net/Kconfig"
 
 source "$RTT_DIR/components/vbus/Kconfig"
@@ -36,5 +38,13 @@ source "$RTT_DIR/components/vbus/Kconfig"
 source "$RTT_DIR/components/utilities/Kconfig"
 
 source "$RTT_DIR/components/lwp/Kconfig"
+
+source "$RTT_DIR/components/nmsis/Kconfig"
+
+source "$RTT_DIR/components/armscp/Kconfig"
+
+source "$RTT_DIR/components/openamp/Kconfig"
+
+source "$RTT_DIR/components/fdt-main/Kconfig"
 
 endmenu

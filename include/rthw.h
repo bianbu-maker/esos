@@ -89,6 +89,10 @@ struct rt_irq_desc
 void rt_hw_interrupt_init(void);
 void rt_hw_interrupt_mask(int vector);
 void rt_hw_interrupt_umask(int vector);
+rt_uint32_t rt_hw_interrupt_is_enabled(int vector);
+rt_uint32_t rt_hw_interrupt_is_pending(int vector);
+void rt_hw_interrupt_clear_pending(int vector);
+void rt_hw_interrupt_set_pending(int vector);
 rt_isr_handler_t rt_hw_interrupt_install(int              vector,
                                          rt_isr_handler_t handler,
                                          void            *param,
@@ -181,8 +185,15 @@ void rt_hw_secondary_cpu_up(void);
 void rt_hw_secondary_cpu_idle_exec(void);
 #else
 
-#define RT_DEFINE_SPINLOCK(x)
-#define RT_DECLARE_SPINLOCK(x)    rt_ubase_t x
+struct rt_spinlock
+{
+    rt_ubase_t lock;
+};
+#define RT_SPINLOCK_INIT {0}
+
+typedef struct rt_spinlock rt_spinlock_t;
+
+#define RT_DEFINE_SPINLOCK(x)  struct rt_spinlock x = RT_SPINLOCK_INIT
 
 #define rt_hw_spin_lock(lock)     *(lock) = rt_hw_interrupt_disable()
 #define rt_hw_spin_unlock(lock)   rt_hw_interrupt_enable(*(lock))

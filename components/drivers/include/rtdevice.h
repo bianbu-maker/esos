@@ -153,6 +153,43 @@ extern "C" {
 #include "drivers/rt_inputcapture.h"
 #endif /* RT_USING_INPUT_CAPTURE */
 
+#include "drivers/dtb_node.h"
+#include "drivers/dtb_head.h"
+#include "drivers/hlist.h"
+
+#ifdef RT_USING_CLK
+#include "drivers/clk-provider.h"
+#include "drivers/clkdev.h"
+#endif
+
+#ifdef RT_USING_DMA
+#include "drivers/dma.h"
+#endif
+
+#ifdef RT_USING_RADIX_TREE
+#include "drivers/radix-tree.h"
+#endif
+
+#ifdef RT_USING_PIN
+#include "drivers/pinctrl/pinctrl.h"
+#include "drivers/pinctrl/pinconf.h"
+#include "drivers/pinctrl/pinconf-generic.h"
+#include "drivers/pinctrl/pinmux.h"
+#include "drivers/pinctrl/machine.h"
+#include "drivers/pinctrl/pinctrl-state.h"
+#include "drivers/pinctrl/pinctrl-consumer.h"
+#endif
+
+#ifdef RT_USING_GPIO
+#include "drivers/gpio/gpio.h"
+#include "drivers/gpio/of_gpio.h"
+#endif
+
+#ifdef RT_USING_MAILBOX
+#include "drivers/mailbox_controller.h"
+#include "drivers/mailbox_client.h"
+#endif
+
 #ifdef __cplusplus
 }
 #endif
