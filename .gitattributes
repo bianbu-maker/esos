@@ -2,7 +2,6 @@
 *.C linguist-language=C
 *.h linguist-language=C
 *.H linguist-language=C
-
 * text=auto
 *.S text
 *.asm text
@@ -43,4 +42,5 @@ COPYING text
 *.sct -text
 *.xsd -text
 Jamfile -text
+*.tar.bz2 filter=lfs diff=lfs merge=lfs -text
 tools/toolchain/nuclei_riscv_newlibc_prebuilt_linux64_2022.12.tar.bz2 filter=lfs diff=lfs merge=lfs -text
